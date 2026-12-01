@@ -1,4 +1,10 @@
-# CodeLedger v0.10.86
+# CodeLedger
+
+## Portable 0.10.87
+
+Use the [portable quickstart](https://github.com/codeledgerECF/codeledger/blob/v0.10.87/README.md#quickstart) to install CodeLedger and run your first read-only lookup against committed Git HEAD. [Tell us how your first lookup went](https://github.com/codeledgerECF/codeledger/issues/new?template=first-lookup.yml).
+
+## Full runtime 0.10.86
 
 Give your coding agent task-relevant repository context, then verify the work and keep the evidence for the next session. CodeLedger selects files and excerpts locally and records which repository revision it worked from.
 
@@ -7,7 +13,7 @@ Give your coding agent task-relevant repository context, then verify the work an
 Use Node.js 22 or newer, Git on your PATH, and a local worktree with a committed HEAD.
 
 ```sh
-npm install --global @codeledger/cli@latest
+npm install --global @codeledger/cli@0.10.86
 codeledger --version
 cd /path/to/worktree
 task='Preserve explicit zero when applying the default and add a regression test'
