@@ -1,0 +1,48 @@
+name: CodeLedger 0.10.87 first lookup
+description: Tell us where you got stuck or whether your first source citation helped.
+title: "[0.10.87 first lookup] "
+labels: ["0.10.87-first-lookup"]
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Use a public repo or a made-up example. Leave out private code, paths, logs, and credentials.
+  - type: dropdown
+    id: step
+    attributes:
+      label: Where did you stop?
+      options:
+        - Installing or running CodeLedger
+        - Connecting my coding agent over MCP
+        - Selecting a repository or worktree
+        - Running the first lookup
+        - Checking the returned citation
+        - I finished the first lookup
+    validations:
+      required: true
+  - type: dropdown
+    id: citation
+    attributes:
+      label: Did the citation help answer your question?
+      options:
+        - Yes
+        - Partly
+        - No
+        - I did not receive a citation
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: How did you try it?
+      options:
+        - Terminal CLI
+        - Codex MCP
+        - Claude Code MCP
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened?
+      description: If you want, share your OS, the public or made-up lookup you tried, and what you expected to see. A short sanitized error message is enough.
