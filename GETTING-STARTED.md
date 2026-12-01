@@ -1,3 +1,11 @@
+# Getting started with CodeLedger 0.10.87 portable
+
+[Install and run your first lookup](README.md#quickstart). [Connect your coding agent](README.md#connect-your-coding-agent). The portable lookup uses committed source from the selected worktree.
+
+
+<details>
+<summary>Archived full-runtime 0.10.86 documentation</summary>
+
 # Getting Started with CodeLedger v0.10.86
 
 The [Quickstart](README.md#quickstart) walks through installing the CLI, selecting context for a task, connecting an MCP client, checking your work and resuming a session.
@@ -504,5 +512,7 @@ codeledger upgrade            # Explore Team / Enterprise
 ---
 
 <sub>**CodeLedger** is produced by Intelligent Context AI, Inc. [timetocontext.co](https://timetocontext.co) · [codeledger.dev](https://codeledger.dev)</sub>
+
+</details>
 
 </details>
