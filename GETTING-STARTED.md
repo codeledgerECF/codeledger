@@ -1,8 +1,8 @@
-# Getting Started with CodeLedger v0.10.86
+# Getting Started with the CodeLedger 0.10.86 full runtime
 
 The [Quickstart](README.md#quickstart) walks through installing the CLI, selecting context for a task, connecting an MCP client, checking your work and resuming a session.
 
-[Managed writes](README.md#managed-writes) are opt-in. The [read-only portable preview](https://github.com/codeledgerECF/codeledger/releases/tag/v0.10.84) remains available for literal lookup.
+[Managed writes](README.md#managed-writes) are opt-in. For the current portable release, follow the [0.10.87 quickstart](https://github.com/codeledgerECF/codeledger/blob/v0.10.87/README.md#quickstart).
 
 <details>
 <summary>Archived full-runtime reference</summary>
@@ -57,7 +57,7 @@ CodeLedger solves the problem of **agents reading the wrong files first** in rep
 
 | Requirement | Minimum | Check |
 |-------------|---------|-------|
-| Node.js | v20+ | `node -v` |
+| Node.js | v22+ | `node -v` |
 | npm | v9+ | `npm -v` |
 | Git | v2.15+ | `git --version` |
 
@@ -65,21 +65,21 @@ CodeLedger solves the problem of **agents reading the wrong files first** in rep
 
 ## Step 1: Install
 
-### Option A: Download the release (recommended)
+### Option A: Install the release tarball
 
-1. **[Download the latest release](https://github.com/codeledgerECF/codeledger/releases/latest)** and extract the zip
-2. Drag `install.sh` from the extracted folder into your terminal window
-3. Press Enter
+Download `codeledger-cli-0.10.86.tgz` and its checksum from the [full-runtime 0.10.86 release](https://github.com/codeledgerECF/codeledger/releases/tag/v0.10.86). Verify the checksum, then run:
 
-The installer uses the bundled package from the zip, so the installed wrapper version matches the release. The wrapper then fetches the matching hardened binary from the GitHub release unless your environment already provides it.
+```bash
+npm install -g ./codeledger-cli-0.10.86.tgz
+```
 
 ### Option B: Install from npm
 
 ```bash
-npm install -g @codeledger/cli
+npm install -g @codeledger/cli@0.10.86
 ```
 
-> **No global install?** Use the scoped package explicitly: `npx --yes @codeledger/cli@latest <command>`. The examples below use the global command for brevity.
+> **No global install?** Use the scoped package explicitly: `npx --yes @codeledger/cli@0.10.86 <command>`. The examples below use the global command for brevity.
 
 ### Option C: Standalone bundle (browser IDEs, sandboxed environments)
 
