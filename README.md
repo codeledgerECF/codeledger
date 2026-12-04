@@ -1,6 +1,6 @@
 # CodeLedger
 
-## Portable 0.10.87
+## Latest release · Portable 0.10.87
 
 Use the [portable quickstart](https://github.com/codeledgerECF/codeledger/blob/v0.10.87/README.md#quickstart) to install CodeLedger and run your first read-only lookup against committed Git HEAD. [Tell us how your first lookup went](https://github.com/codeledgerECF/codeledger/issues/new?template=first-lookup.yml).
 
@@ -53,7 +53,7 @@ Managed writes are opt-in. The qualified Linux Docker workflow uses an explicitl
 
 ## Tested platforms
 
-The exact v0.10.86 package passed clean-install, context-selection, MCP stdio, validation and continuity checks on Apple Silicon macOS, Linux x64 and Windows x64 with Node.js 22.22.2. Full licensed MCP context export was exercised on macOS. Signed managed-write enforcement was exercised on Linux Docker. The [read-only portable preview](https://github.com/codeledgerECF/codeledger/releases/tag/v0.10.84) remains available.
+The exact v0.10.86 package passed clean-install, context-selection, MCP stdio, validation and continuity checks on Apple Silicon macOS, Linux x64 and Windows x64 with Node.js 22.22.2. Full licensed MCP context export was exercised on macOS. Signed managed-write enforcement was exercised on Linux Docker. The [portable 0.10.87 release](https://github.com/codeledgerECF/codeledger/releases/tag/v0.10.87) is available for read-only lookup.
 
 ## Uninstall
 
@@ -85,7 +85,7 @@ CLI or MCP-compatible coding agents.
 ## Try It
 
 ```bash
-npm install -g @codeledger/cli
+npm install -g @codeledger/cli@0.10.86
 cd your-project
 codeledger ready --task "Fix null handling in user service"
 ```
@@ -191,19 +191,11 @@ setup and tier details.
 ## Install
 
 ```bash
-npm install -g @codeledger/cli
+npm install -g @codeledger/cli@0.10.86
 codeledger --version
 ```
 
-Or use the release zip:
-
-1. Download the [latest release](https://github.com/codeledgerECF/codeledger/releases/latest).
-2. Extract it.
-3. Run `install.sh`.
-
-The installer uses the bundled package from the zip, so the installed wrapper
-version matches the release. The wrapper then fetches the matching hardened
-binary from the GitHub release unless your environment already provides it.
+You can also download `codeledger-cli-0.10.86.tgz` and its checksum from the [full-runtime 0.10.86 release](https://github.com/codeledgerECF/codeledger/releases/tag/v0.10.86). Verify the checksum, then install the file with `npm install -g ./codeledger-cli-0.10.86.tgz`.
 
 ## Everyday Flow
 
