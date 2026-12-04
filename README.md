@@ -1,14 +1,23 @@
 # CodeLedger
 
-## Latest release · Portable 0.10.87
-
-Use the [portable quickstart](https://github.com/codeledgerECF/codeledger/blob/v0.10.87/README.md#quickstart) to install CodeLedger and run your first read-only lookup against committed Git HEAD. [Tell us how your first lookup went](https://github.com/codeledgerECF/codeledger/issues/new?template=first-lookup.yml).
-
-## Full runtime 0.10.86
-
-Give your coding agent task-relevant repository context, then verify the work and keep the evidence for the next session. CodeLedger selects files and excerpts locally and records which repository revision it worked from.
-
 ## Quickstart
+
+**Portable 0.10.87** is the latest release. Use it for read-only lookup through the CLI or MCP. It reads committed Git HEAD and cites the revision, file, and line.
+
+Use Node.js 20 or newer, Git on your PATH, and a worktree with a commit.
+
+```sh
+npm install --global @codeledger/cli@0.10.87
+codeledger --version
+cd /path/to/worktree
+codeledger activate --task "Where is the HTTP retry delay set?" --query "Retry-After"
+```
+
+Replace `Retry-After` with a symbol or phrase from your repo. [Connect your coding agent](https://github.com/codeledgerECF/codeledger/blob/v0.10.87/README.md#connect-your-coding-agent) or [tell us how your first lookup went](https://github.com/codeledgerECF/codeledger/issues/new?template=first-lookup.yml).
+
+## Full-runtime quickstart
+
+Choose **0.10.86** if you use task context bundles, validation, or session evidence. It selects files and excerpts locally and records the repository revision.
 
 Use Node.js 22 or newer, Git on your PATH, and a local worktree with a committed HEAD.
 
