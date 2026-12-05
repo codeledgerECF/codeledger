@@ -2,18 +2,30 @@
 
 ## Quickstart
 
-**Portable 0.10.87** is the latest release. Use it for read-only lookup through the CLI or MCP. It reads committed Git HEAD and cites the revision, file, and line.
+**Portable 0.10.88** provides focused repository lookup. Use it for read-only lookup through the CLI or MCP. It reads committed Git HEAD and cites the revision, file, and line.
 
 Use Node.js 20 or newer, Git on your PATH, and a worktree with a commit.
 
 ```sh
-npm install --global @codeledger/cli@0.10.87
+npm install --global @codeledger/cli@0.10.88
 codeledger --version
 cd /path/to/worktree
-codeledger activate --task "Where is the HTTP retry delay set?" --query "Retry-After"
+codeledger activate --task "Where is the HTTP retry delay set?" --query "Retry-After" --source-only
 ```
 
-Replace `Retry-After` with a symbol or phrase from your repo. [Connect your coding agent](https://github.com/codeledgerECF/codeledger/blob/v0.10.87/README.md#connect-your-coding-agent) or [tell us how your first lookup went](https://github.com/codeledgerECF/codeledger/issues/new?template=first-lookup.yml).
+Replace `Retry-After` with a symbol or phrase from your repo. [Connect your coding agent](#connect-your-coding-agent) or [tell us how your first lookup went](https://github.com/codeledgerECF/codeledger/issues/new?template=first-lookup.yml).
+
+Use `--source-only` to retain source and tests while skipping Markdown and files under documentation and planning directories. The search is literal and returns up to 20 matches. To check a single file, add `--file src/retry.ts`. The result includes a `requested_context_missing` warning when the file is missing from committed HEAD. Use your client's file tools for uncommitted changes.
+
+### Connect your coding agent
+
+Configure a local stdio MCP server to run `codeledger-mcp` with `--repo /absolute/path/to/worktree`. Use the launcher’s absolute path if needed. On Windows you can also launch the installed `codeledger-open.cjs` with Node and pass `mcp start --repo` followed by the worktree path.
+
+Choose a repository and ask your agent to find a symbol or phrase and cite the result. The `get_activation_payload` tool accepts `source_only: true` and includes `runtime_version` in its lookup results.
+
+### Download for offline use
+
+Get the [portable ZIP](https://github.com/codeledgerECF/codeledger/releases/download/v0.10.88/codeledger-0.10.88-portable.zip) and [checksums](https://github.com/codeledgerECF/codeledger/releases/download/v0.10.88/SHA256SUMS.txt). Verify the ZIP against the checksum, extract it, and use `node /path/to/codeledger-open.cjs` in place of `codeledger`.
 
 ## Full-runtime quickstart
 
@@ -62,7 +74,7 @@ Managed writes are opt-in. The qualified Linux Docker workflow uses an explicitl
 
 ## Tested platforms
 
-The exact v0.10.86 package passed clean-install, context-selection, MCP stdio, validation and continuity checks on Apple Silicon macOS, Linux x64 and Windows x64 with Node.js 22.22.2. Full licensed MCP context export was exercised on macOS. Signed managed-write enforcement was exercised on Linux Docker. The [portable 0.10.87 release](https://github.com/codeledgerECF/codeledger/releases/tag/v0.10.87) is available for read-only lookup.
+The exact v0.10.86 package passed clean-install, context-selection, MCP stdio, validation and continuity checks on Apple Silicon macOS, Linux x64 and Windows x64 with Node.js 22.22.2. Full licensed MCP context export was exercised on macOS. Signed managed-write enforcement was exercised on Linux Docker. The [portable 0.10.88 release](https://github.com/codeledgerECF/codeledger/releases/tag/v0.10.88) is available for read-only lookup.
 
 ## Uninstall
 

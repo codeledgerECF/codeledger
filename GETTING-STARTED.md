@@ -2,7 +2,7 @@
 
 The [full-runtime quickstart](README.md#full-runtime-quickstart) walks through installing the CLI, selecting context for a task, connecting an MCP client, checking your work and resuming a session.
 
-[Managed writes](README.md#managed-writes) are opt-in. For read-only lookup, follow the [portable 0.10.87 quickstart](README.md#quickstart).
+[Managed writes](README.md#managed-writes) are opt-in. For read-only lookup, follow the [portable 0.10.88 quickstart](README.md#quickstart).
 
 <details>
 <summary>Archived full-runtime reference</summary>
