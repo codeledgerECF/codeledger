@@ -1,5 +1,7 @@
 # Getting Started with the CodeLedger 0.10.86 full runtime
 
+For the current single-package install with both modes, see the [CodeLedger quickstart](README.md#quickstart). This page preserves the 0.10.86 instructions.
+
 The [full-runtime quickstart](README.md#full-runtime-quickstart) walks through installing the CLI, selecting context for a task, connecting an MCP client, checking your work and resuming a session.
 
 [Managed writes](README.md#managed-writes) are opt-in. For read-only lookup, follow the [portable 0.10.87 quickstart](README.md#quickstart).

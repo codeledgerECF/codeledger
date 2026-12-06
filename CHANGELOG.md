@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.89
+
+- Install once to get the full CLI workflow and the read-only CLI and MCP launchers.
+- Use the read-only launchers for committed source citations, source-only filtering, missing-file warnings and saved citation checks. MCP results include the serving version.
+
 ## 0.10.22 – 0.10.63 (consolidated)
 
 This changelog fell behind the shipped releases for a while — rather than backfill 40

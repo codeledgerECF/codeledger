@@ -2,29 +2,33 @@
 
 ## Quickstart
 
-**Portable 0.10.87** is the latest release. Use it for read-only lookup through the CLI or MCP. It reads committed Git HEAD and cites the revision, file, and line.
+One CodeLedger install includes the full workflow and a read-only lookup for committed Git code.
 
-Use Node.js 20 or newer, Git on your PATH, and a worktree with a commit.
+Use Node.js 22 or newer and Git. Install CodeLedger, then move to the project worktree you want to use.
 
 ```sh
-npm install --global @codeledger/cli@0.10.87
-codeledger --version
+npm install --global @codeledger/cli@0.10.89
 cd /path/to/worktree
-codeledger activate --task "Where is the HTTP retry delay set?" --query "Retry-After"
+codeledger --version
 ```
 
-Replace `Retry-After` with a symbol or phrase from your repo. [Connect your coding agent](https://github.com/codeledgerECF/codeledger/blob/v0.10.87/README.md#connect-your-coding-agent) or [tell us how your first lookup went](https://github.com/codeledgerECF/codeledger/issues/new?template=first-lookup.yml).
+| What do you want to do? | Start here |
+| --- | --- |
+| Get context for a change, validate it, and retain evidence | `codeledger ready --task "Describe your change"` |
+| Look up where something appears in committed code | `codeledger-portable activate --task "Find the retry delay" --query "Retry-After" --source-only` |
+| Give a coding agent read-only lookup through local MCP | `codeledger-mcp --repo /absolute/path/to/worktree` |
 
-## Full-runtime quickstart
+The read-only lookup uses literal search and cites the Git revision, file, and line. Use `--source-only` to skip Markdown, documentation and planning directories. MCP responses carry the serving runtime version, and missing requested files produce a warning. Use your coding agent's file tools for uncommitted changes.
 
-Choose **0.10.86** if you use task context bundles, validation, or session evidence. It selects files and excerpts locally and records the repository revision.
+If you installed the earlier portable preview, use `codeledger-portable` for its CLI lookup commands. Your existing `codeledger-mcp` read-only configuration uses the same launcher name.
 
-Use Node.js 22 or newer, Git on your PATH, and a local worktree with a committed HEAD.
+For offline install, download the [same npm tarball](https://github.com/codeledgerECF/codeledger/releases/download/v0.10.89/codeledger-cli-0.10.89.tgz) and the [checksums](https://github.com/codeledgerECF/codeledger/releases/download/v0.10.89/SHA256SUMS.txt), verify the checksum, then run `npm install --global ./codeledger-cli-0.10.89.tgz`.
+
+## Full workflow
+
+Use the same installation. From your project worktree, tell CodeLedger what you want to change.
 
 ```sh
-npm install --global @codeledger/cli@0.10.86
-codeledger --version
-cd /path/to/worktree
 task='Preserve explicit zero when applying the default and add a regression test'
 codeledger ready --task "$task"
 codeledger activate --task "$task"
@@ -43,7 +47,7 @@ codeledger session brief --json
 
 Validation records what ran and the revision and working tree it tested. Verification and the session recap expose the available evidence. Use the session brief to continue the work in another session.
 
-### Connect an MCP client
+### Connect a full-runtime MCP client
 
 Configure your client to launch the installed CLI over stdio. Use its absolute executable path if your client does not inherit your PATH.
 
